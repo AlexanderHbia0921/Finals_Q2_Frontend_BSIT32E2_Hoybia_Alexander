@@ -8,30 +8,30 @@ export default function TodoPage() {
   const { todos, isChainValid } = useTodos();
 
   const isDark = theme === "dark";
-  const isOcean = theme === "ocean";
+  const isSunset = theme === "sunset";
 
-  const textColor = isDark || isOcean ? "#f8fafc" : "#0f172a";
-  const subTextColor = isDark || isOcean ? "#cbd5e1" : "#475569";
+  const textColor = isDark || isSunset ? "#1f2937" : "#0f172a";
+  const subTextColor = isDark || isSunset ? "#334155" : "#475569";
 
   const heroBg = isDark
     ? "linear-gradient(135deg, #0f172a, #1e293b)"
-    : isOcean
-    ? "linear-gradient(135deg, rgba(14,165,233,0.28), rgba(255,255,255,0.12))"
+    : isSunset
+    ? "linear-gradient(135deg, #ff9a8b, #ff6b6b, #ffe066)"
     : "linear-gradient(135deg, #eff6ff, #ffffff)";
 
   const cardBg = isDark
     ? "#1e293b"
-    : isOcean
+    : isSunset
     ? "rgba(255,255,255,0.12)"
     : "#ffffff";
 
   const softCardBg = isDark
     ? "#0f172a"
-    : isOcean
-    ? "rgba(255,255,255,0.08)"
+    : isSunset
+    ? "rgba(255,239,215,0.12)"
     : "#f8fafc";
 
-  const borderColor = isDark ? "#334155" : isOcean ? "#7dd3fc" : "#e5e7eb";
+  const borderColor = isDark ? "#334155" : isSunset ? "#ffb2a8" : "#e5e7eb";
 
   const activeTodos = todos.filter((t) => !t.completed);
   const completedTodos = todos.filter((t) => t.completed);
@@ -40,9 +40,10 @@ export default function TodoPage() {
   return (
     <main
       style={{
-        maxWidth: "980px",
+        width: "100%",
+        maxWidth: "1400px",
         margin: "0 auto",
-        padding: "36px 20px 48px",
+        padding: "36px 24px 48px",
       }}
     >
       {!isChainValid && (
@@ -87,7 +88,7 @@ export default function TodoPage() {
             <p
               style={{
                 margin: "0 0 10px",
-                color: isOcean ? "#e0f2fe" : "#3b82f6",
+                color: isSunset ? "#f97316" : "#3b82f6",
                 fontWeight: 800,
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
@@ -105,7 +106,7 @@ export default function TodoPage() {
                 lineHeight: 1.1,
               }}
             >
-              Stay focused. Finish in order.
+              Stay on track. Complete in sequence.
             </h1>
 
             <p
@@ -116,8 +117,7 @@ export default function TodoPage() {
                 maxWidth: "620px",
               }}
             >
-              Manage your tasks with backend synchronization, focus-flow rules,
-              tamper detection, and proof-of-work validation.
+              Organize your tasks with backend syncing, focus-mode guidelines, integrity checks, and proof-of-work validation.
             </p>
           </div>
 
@@ -236,7 +236,7 @@ export default function TodoPage() {
               <h2
                 style={{
                   margin: 0,
-                  color: isChainValid ? "#22c55e" : "#ef4444",
+                  color: isChainValid ? "#4df38a" : "#f13535",
                   fontSize: "1.2rem",
                 }}
               >
@@ -265,11 +265,10 @@ export default function TodoPage() {
           }}
         >
           <h3 style={{ marginTop: 0, marginBottom: "8px", color: textColor }}>
-            Focus-Flow Rules
+            Focus Flow Rules
           </h3>
           <p style={{ margin: 0, color: subTextColor, lineHeight: 1.7 }}>
-            Tasks must be completed in creation order. Older pending tasks have
-            priority over newer ones.
+            Prioritize tasks by creation time: earlier pending items are worked on first.
           </p>
         </div>
 
@@ -286,8 +285,7 @@ export default function TodoPage() {
             Ghosting Rule
           </h3>
           <p style={{ margin: 0, color: subTextColor, lineHeight: 1.7 }}>
-            Completed tasks vanish automatically after 15 seconds unless they
-            are undone before the timer finishes.
+            Completed entries disappear after 15 seconds unless you undo them first.
           </p>
         </div>
 
@@ -304,8 +302,7 @@ export default function TodoPage() {
             Capacity Rule
           </h3>
           <p style={{ margin: 0, color: subTextColor, lineHeight: 1.7 }}>
-            You can only keep up to 5 active tasks. Add is disabled once the
-            limit is reached.
+            Active items are capped at 5; the add button is locked when you hit the limit.
           </p>
         </div>
       </section>
@@ -323,8 +320,7 @@ export default function TodoPage() {
             boxShadow: "0 10px 24px rgba(127,29,29,0.24)",
           }}
         >
-          Maximum of 5 active tasks reached. Complete a task first before adding
-          another.
+          You can only have 5 active tasks. Finish one to add a new task
         </div>
       )}
 

@@ -3,9 +3,9 @@ import { useTheme } from "../context/ThemeContext";
 export default function AboutPage() {
   const { theme } = useTheme();
   const textColor =
-    theme === "dark" || theme === "ocean" ? "#f8fafc" : "#0f172a";
+    theme === "dark" || theme === "sunset" ? "#f8fafc" : "#15213d";
   const subTextColor =
-    theme === "dark" || theme === "ocean" ? "#cbd5e1" : "#475569";
+    theme === "dark" || theme === "sunset" ? "#cbd5e1" : "#3a4b63";
 
   return (
     <main style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 20px" }}>

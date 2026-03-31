@@ -5,21 +5,21 @@ export default function Navbar() {
   const { theme, setTheme } = useTheme();
 
   const isDark = theme === "dark";
-  const isOcean = theme === "ocean";
+  const isSunset = theme === "sunset";
 
   const bgColor = isDark
-    ? "#0f172a"
-    : isOcean
-    ? "rgba(255,255,255,0.1)"
+    ? "#101a33"
+    : isSunset
+    ? "rgba(255,255,255,0.2)"
     : "#ffffff";
 
-  const borderColor = isDark ? "#334155" : isOcean ? "#7dd3fc" : "#e5e7eb";
-  const textColor = isDark || isOcean ? "#f8fafc" : "#0f172a";
+  const borderColor = isDark ? "#31435c" : isSunset ? "#ff9a8b" : "#e5e7eb";
+  const textColor = isDark || isSunset ? "#1f2937" : "#0d162b";
 
   const linkStyle = ({ isActive }: { isActive: boolean }) => ({
     textDecoration: "none",
     color: isActive ? "#ffffff" : textColor,
-    backgroundColor: isActive ? "#2563eb" : "transparent",
+    backgroundColor: isActive ? "#4175e4" : "transparent",
     fontWeight: isActive ? 700 : 600,
     padding: "10px 16px",
     borderRadius: "999px",
@@ -58,7 +58,7 @@ export default function Navbar() {
 
           <select
             value={theme}
-            onChange={(e) => setTheme(e.target.value as "light" | "dark" | "ocean")}
+            onChange={(e) => setTheme(e.target.value as "light" | "dark" | "sunset")}
             style={{
               padding: "8px 10px",
               borderRadius: "8px",
@@ -69,7 +69,7 @@ export default function Navbar() {
           >
             <option value="light">Light</option>
             <option value="dark">Dark</option>
-            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
           </select>
         </div>
       </div>

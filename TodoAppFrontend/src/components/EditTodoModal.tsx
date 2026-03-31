@@ -17,21 +17,21 @@ export default function EditTodoModal({ todo, onClose }: Props) {
   const navigate = useNavigate();
 
   const isDark = theme === "dark";
-  const isOcean = theme === "ocean";
+  const isSunset = theme === "sunset";
 
   const cardBg = isDark
-    ? "#1e293b"
-    : isOcean
-    ? "rgba(255,255,255,0.12)"
+    ? "#1e2e47"
+    : isSunset
+    ? "rgba(255, 156, 139, 0.14)"
     : "#ffffff";
 
-  const borderColor = isDark ? "#334155" : isOcean ? "#7dd3fc" : "#e5e7eb";
-  const headingColor = isDark || isOcean ? "#f8fafc" : "#0f172a";
-  const textColor = isDark || isOcean ? "#cbd5e1" : "#475569";
+  const borderColor = isDark ? "#2e425e" : isSunset ? "#ff8a78" : "#d4def3";
+  const headingColor = isDark || isSunset ? "#f8fafc" : "#152241";
+  const textColor = isDark || isSunset ? "#334155" : "#2b3849";
   const inputBg = isDark
     ? "#0f172a"
-    : isOcean
-    ? "rgba(255,255,255,0.9)"
+    : isSunset
+    ? "rgba(255, 240, 230, 0.95)"
     : "#ffffff";
 
   const handleSave = async () => {

@@ -14,17 +14,17 @@ export default function TodoItem({ todo }: Props) {
   const [isEditing, setIsEditing] = useState(false);
 
   const isDark = theme === "dark";
-  const isOcean = theme === "ocean";
+  const isSunset = theme === "sunset";
 
   const cardBg = isDark
-    ? "#1e293b"
-    : isOcean
-    ? "rgba(255,255,255,0.12)"
+    ? "#1b2c47"
+    : isSunset
+    ? "rgba(255,255,255,0.18)"
     : "#ffffff";
 
-  const borderColor = isDark ? "#334155" : isOcean ? "#7dd3fc" : "#e5e7eb";
-  const headingColor = isDark || isOcean ? "#f8fafc" : "#0f172a";
-  const textColor = isDark || isOcean ? "#cbd5e1" : "#475569";
+  const borderColor = isDark ? "#293a53" : isSunset ? "#ff9a8b" : "#e5e7eb";
+  const headingColor = isDark || isSunset ? "#1f2937" : "#0f172a";
+  const textColor = isDark || isSunset ? "#334155" : "#3d516e";
 
   const activeTodos = todos
     .filter((t) => !t.completed)

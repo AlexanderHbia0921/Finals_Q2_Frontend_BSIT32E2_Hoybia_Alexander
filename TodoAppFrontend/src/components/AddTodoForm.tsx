@@ -26,23 +26,23 @@ export default function AddTodoForm({ maxReached }: Props) {
   } = useForm<FormValues>();
 
   const isDark = theme === "dark";
-  const isOcean = theme === "ocean";
+  const isSunset = theme === "sunset";
 
   const cardBg = isDark
     ? "#1e293b"
-    : isOcean
-    ? "rgba(255,255,255,0.12)"
+    : isSunset
+    ? "rgba(255,255,255,0.18)"
     : "#ffffff";
 
   const inputBg = isDark
     ? "#0f172a"
-    : isOcean
-    ? "rgba(255,255,255,0.9)"
+    : isSunset
+    ? "rgba(255,255,255,0.95)"
     : "#ffffff";
 
-  const textColor = isDark || isOcean ? "#f8fafc" : "#0f172a";
-  const subTextColor = isDark || isOcean ? "#cbd5e1" : "#475569";
-  const borderColor = isDark ? "#334155" : isOcean ? "#7dd3fc" : "#e5e7eb";
+  const textColor = isDark || isSunset ? "#1f2937" : "#0f172a";
+  const subTextColor = isDark || isSunset ? "#475569" : "#475569";
+  const borderColor = isDark ? "#334155" : isSunset ? "#ffb2a8" : "#e5e7eb";
 
   const onSubmit = async (data: FormValues) => {
     if (maxReached || isMining) return;
