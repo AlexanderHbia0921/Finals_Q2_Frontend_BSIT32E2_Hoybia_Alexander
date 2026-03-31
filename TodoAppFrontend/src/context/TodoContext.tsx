@@ -34,7 +34,7 @@ export const TodoProvider = ({ children }: { children: ReactNode }) => {
     new Map()
   );
 
-  const API_BASE = "http://localhost:5154/api/todos";
+  const API_BASE = "http://localhost:5023/api/todos";
 
   const verifyChain = async () => {
     try {
@@ -137,7 +137,7 @@ const updateTodo = async (id: string, title: string) => {
   const existing = todos.find((t) => t.id === id);
   if (!existing) return false;
 
-  // 🚫 Block editing if completed
+  
   if (existing.completed) {
     console.warn("Cannot edit a completed task. Undo it first.");
     return false;
