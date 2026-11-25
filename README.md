@@ -1,4 +1,4 @@
-# 🌐 Todo App – Finals_Q2 (Frontend)
+# 🌐 Todo App List (Frontend)
 
 This is the frontend for the Todo application, built using React + TypeScript (Vite).  
 
